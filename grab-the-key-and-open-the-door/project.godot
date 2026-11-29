@@ -16,6 +16,10 @@ run/main_scene="res://menu/menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://c85vl30cm321w"
+
 [autoload]
 
 GestorNiveles="*res://niveles/gestor_niveles.gd"

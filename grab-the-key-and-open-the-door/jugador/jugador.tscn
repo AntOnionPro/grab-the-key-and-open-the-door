@@ -30,5 +30,5 @@ stream = ExtResource("4_dano")
 [node name="Camara" type="Camera2D" parent="." unique_id=476285250]
 limit_left = 0
 limit_top = 0
-limit_right = 320
+limit_right = 768
 limit_bottom = 180
