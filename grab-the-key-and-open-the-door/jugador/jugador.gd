@@ -6,7 +6,11 @@ extends CharacterBody2D
 ## suelta con Espacio. Desde lo alto de una liana, con ↑ se sube a la plataforma de la que cuelga.
 ##
 ## El origen de la escena está en los pies, para colocarlo en un nivel justo sobre el suelo.
-
+##
+## La cámara (nodo Camara) lo sigue de lado a lado. Sus límites miden una pantalla (320×180),
+## así que en un nivel de una pantalla no se mueve. En un nivel más ancho se activa Hijos
+## editables en la instancia del jugador y se cambia Limit → Right de Camara al ancho del nivel.
+##
 ## Dónde queda la mano que sujeta la liana en la animación "colgado", en píxeles desde los pies,
 ## mirando a la derecha. Si mira a la izquierda, x cambia de signo.
 const MANOS_COLGADO := Vector2(4, -15)
