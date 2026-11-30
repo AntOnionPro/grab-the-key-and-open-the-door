@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_piedra"]
 size = Vector2(12, 10)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(16, 12)
+
 [node name="Piedra" type="Area2D"]
 script = ExtResource("1_script")
 
@@ -16,3 +19,11 @@ texture = ExtResource("2_textura")
 [node name="Colision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_piedra")
+
+[node name="Cuerpo" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape2D" parent="Cuerpo"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_cuerpo")
