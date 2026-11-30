@@ -96,6 +96,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if is_on_floor():
 		_con_impulso_liana = false
+		_empujar_bloques(direccion)
 	_actualizar_animacion(direccion)
 
 
@@ -202,6 +203,18 @@ func _mover_con_impulso(direccion: float, delta: float) -> void:
 	if signf(direccion) == signf(velocity.x) and absf(velocity.x) > velocidad:
 		return
 	velocity.x = move_toward(velocity.x, direccion * velocidad, control_aire * delta)
+
+
+## Empuja los bloques contra los que caminó en este fotograma.
+func _empujar_bloques(direccion: float) -> void:
+	if direccion == 0.0:
+		return
+	for i in get_slide_collision_count():
+		var colision := get_slide_collision(i)
+		var bloque := colision.get_collider() as BloqueEmpujable
+		# La normal apunta hacia el jugador: de lado es casi horizontal y contraria al paso.
+		if bloque != null and colision.get_normal().x * signf(direccion) < -0.9:
+			bloque.empujar(direccion)
 
 
 ## Posición de la mano que sujeta la liana, relativa a los pies.
