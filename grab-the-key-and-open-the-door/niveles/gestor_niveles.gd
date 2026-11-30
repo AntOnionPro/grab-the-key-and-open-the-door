@@ -49,6 +49,11 @@ func siguiente_nivel() -> void:
 		ir_al_menu()
 
 
+## Vuelve a empezar el nivel actual con todos los corazones. La llama Game Over.
+func reintentar_nivel() -> void:
+	_cargar_nivel_actual()
+
+
 func ir_al_menu() -> void:
 	get_tree().change_scene_to_file(ESCENA_MENU)
 
