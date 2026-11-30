@@ -1,0 +1,77 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_fc387"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_4xpky"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_3v85k"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_spht0"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_1yn3h"]
+[ext_resource type="PackedScene" path="res://obstaculos/liana.tscn" id="8_h6w0f"]
+[ext_resource type="Script" path="res://mecanismos/capa_alterna.gd" id="10_qa2ay"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="11_xe1q4"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="16_t2igg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5etb7"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbu3x"]
+size = Vector2(16, 180)
+
+[node name="PruebaLianaPeso" type="Node2D" unique_id=858293964]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1507852623]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_fc387")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=696576967]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+theme = ExtResource("2_4xpky")
+text = "LA REJA SE ABRE CON TU PESO"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1499542456]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAABAAAAAAARAAoAAAAAAAAAAAARAAsAAAABAAAAAAASAAoAAAAAAAAAAAASAAsAAAABAAAAAAATAAoAAAAAAAAAAAATAAsAAAABAAAAAAAHAAIAAAACAAAAAAAIAAIAAAADAAAAAAAJAAIAAAADAAAAAAAKAAIAAAAEAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAABAAAAAAAPAAIAAAABAAAAAAAPAAMAAAABAAAAAAA=")
+tile_set = ExtResource("3_3v85k")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=243491088]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1145533458]
+shape = SubResource("RectangleShape2D_5etb7")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1533759110]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=298051763]
+shape = SubResource("RectangleShape2D_bbu3x")
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1977133262 instance=ExtResource("4_spht0")]
+position = Vector2(296, 160)
+
+[node name="Llave" type="Area2D" parent="." unique_id=726799002 instance=ExtResource("6_1yn3h")]
+position = Vector2(120, 22)
+
+[node name="Liana" type="Node2D" parent="." unique_id=327581791 instance=ExtResource("8_h6w0f")]
+position = Vector2(136, 38)
+tramos = 5
+amortiguacion_sola = 2.0
+
+[node name="Reja" type="TileMapLayer" parent="." unique_id=1186782363 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.6, 1.7, 1.2, 1)
+tile_map_data = PackedByteArray("AAAPAAQAAAABAAAAAAAPAAUAAAABAAAAAAAPAAYAAAABAAAAAAAPAAcAAAABAAAAAAAPAAgAAAABAAAAAAAPAAkAAAABAAAAAAA=")
+tile_set = ExtResource("3_3v85k")
+script = ExtResource("10_qa2ay")
+activadores = [NodePath("../Liana")]
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("11_xe1q4")]
+position = Vector2(24, 160)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=265964514 instance=ExtResource("16_t2igg")]
+
+[editable path="Jugador"]
