@@ -1,0 +1,80 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_iufp2"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_0p1gx"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_54krk"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_edwws"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_dd688"]
+[ext_resource type="PackedScene" path="res://obstaculos/plataforma_unica.tscn" id="8_etgkv"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="10_cd1tw"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="15_0mmsi"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qm37u"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ebq8"]
+size = Vector2(16, 180)
+
+[node name="PruebaPlataformaUnica" type="Node2D" unique_id=474895965]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1755430185]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_iufp2")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=1343421927]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+theme = ExtResource("2_0p1gx")
+text = "CADA PLATAFORMA SE USA UNA VEZ"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=62405933]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAgAAAAAAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAASAAgAAAAAAAAAAAASAAkAAAABAAAAAAASAAoAAAABAAAAAAASAAsAAAABAAAAAAATAAgAAAAAAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAAAAAATAAsAAAABAAAAAAA=")
+tile_set = ExtResource("3_54krk")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=778166236]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1442290158]
+shape = SubResource("RectangleShape2D_qm37u")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=967045175]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=1649437992]
+shape = SubResource("RectangleShape2D_0ebq8")
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1273881455 instance=ExtResource("4_edwws")]
+position = Vector2(24, 64)
+
+[node name="Llave" type="Area2D" parent="." unique_id=1212009797 instance=ExtResource("6_dd688")]
+position = Vector2(296, 118)
+
+[node name="Baja1" type="StaticBody2D" parent="." unique_id=914102403 instance=ExtResource("8_etgkv")]
+position = Vector2(80, 144)
+
+[node name="Baja2" type="StaticBody2D" parent="." unique_id=1404457800 instance=ExtResource("8_etgkv")]
+position = Vector2(160, 144)
+tramos = 3
+
+[node name="Media" type="StaticBody2D" parent="." unique_id=2027292009 instance=ExtResource("8_etgkv")]
+position = Vector2(128, 112)
+
+[node name="Alta2" type="StaticBody2D" parent="." unique_id=2099406712 instance=ExtResource("8_etgkv")]
+position = Vector2(176, 96)
+
+[node name="Alta1" type="StaticBody2D" parent="." unique_id=1101464060 instance=ExtResource("8_etgkv")]
+position = Vector2(96, 96)
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("10_cd1tw")]
+position = Vector2(24, 160)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1283628380 instance=ExtResource("15_0mmsi")]
+
+[editable path="Jugador"]
