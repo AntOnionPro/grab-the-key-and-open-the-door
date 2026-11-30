@@ -1,0 +1,85 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_tqqmq"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_fholl"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_pfooy"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_mkq7c"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_2auo1"]
+[ext_resource type="PackedScene" path="res://mecanismos/placa.tscn" id="8_64ibi"]
+[ext_resource type="Script" path="res://mecanismos/capa_alterna.gd" id="10_17tmf"]
+[ext_resource type="PackedScene" path="res://obstaculos/bloque_empujable.tscn" id="11_yj4oi"]
+[ext_resource type="PackedScene" path="res://obstaculos/zona_viento.tscn" id="13_dcuau"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="15_g51dh"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="20_afcjo"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dn7i"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wl6xv"]
+size = Vector2(16, 180)
+
+[node name="PruebaViento" type="Node2D" unique_id=577882784]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1750124129]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_tqqmq")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=1420648016]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+theme = ExtResource("2_fholl")
+text = "LA LLAVE APAGA EL VIENTO"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1445757238]
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAAAAAABAAYAAAADAAAAAAACAAYAAAADAAAAAAADAAYAAAAEAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAgAAAACAAAAAAAEAAgAAAAEAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAABAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAoAAAAAAAAAAAALAAsAAAABAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAABAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAABAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("3_pfooy")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=640329733]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1434798137]
+shape = SubResource("RectangleShape2D_1dn7i")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=76697557]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=1487152177]
+shape = SubResource("RectangleShape2D_wl6xv")
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1429199861 instance=ExtResource("4_mkq7c")]
+position = Vector2(16, 160)
+
+[node name="Llave" type="Area2D" parent="." unique_id=1971622816 instance=ExtResource("6_2auo1")]
+position = Vector2(160, 46)
+
+[node name="Placa" type="Area2D" parent="." unique_id=2135963082 instance=ExtResource("8_64ibi")]
+position = Vector2(313, 96)
+
+[node name="Reja" type="TileMapLayer" parent="." unique_id=312544635 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.6, 1.7, 1.2, 1)
+tile_map_data = PackedByteArray("AAACAAgAAAABAAAAAAACAAkAAAABAAAAAAA=")
+tile_set = ExtResource("3_pfooy")
+script = ExtResource("10_17tmf")
+activadores = [NodePath("../Placa")]
+
+[node name="Bloque" type="CharacterBody2D" parent="." unique_id=1053325092 instance=ExtResource("11_yj4oi")]
+position = Vector2(296, 96)
+
+[node name="Viento" type="Area2D" parent="." unique_id=1714490049 node_paths=PackedStringArray("activadores") instance=ExtResource("13_dcuau")]
+position = Vector2(64, 0)
+tamano = Vector2(192, 96)
+activadores = [NodePath("../Llave")]
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("15_g51dh")]
+position = Vector2(24, 96)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1811589855 instance=ExtResource("20_afcjo")]
+
+[editable path="Jugador"]

@@ -52,6 +52,8 @@ var _herido := false
 var _liana: Liana = null
 ## true desde que se suelta de una liana hasta que toca el suelo; mientras, conserva el impulso.
 var _con_impulso_liana := false
+## Zonas de viento en las que está.
+var _vientos: Array[ZonaViento] = []
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _sonido_salto: AudioStreamPlayer = $SonidoSalto
@@ -92,6 +94,8 @@ func _physics_process(delta: float) -> void:
 		_mover_con_impulso(direccion, delta)
 	else:
 		velocity.x = direccion * velocidad
+		if not is_on_floor():
+			velocity.x += _arrastre_viento()
 
 	move_and_slide()
 	if is_on_floor():
@@ -121,6 +125,16 @@ func recibir_dano() -> void:
 ## Solo se puede agarrar de una liana en el aire, sin estar ya colgado ni herido.
 func puede_agarrarse() -> bool:
 	return _liana == null and not _herido and not is_on_floor()
+
+
+## La llama la zona de viento cuando el jugador entra en ella.
+func entrar_al_viento(zona: ZonaViento) -> void:
+	_vientos.append(zona)
+
+
+## La llama la zona de viento cuando el jugador sale de ella.
+func salir_del_viento(zona: ZonaViento) -> void:
+	_vientos.erase(zona)
 
 
 ## La llama la liana cuando el jugador la toca y puede agarrarse.
@@ -198,6 +212,7 @@ func _subir_a_plataforma(altura: float) -> void:
 ## En el aire, después de soltarse de una liana: sin tecla, o con la tecla hacia donde ya va más
 ## rápido que caminando, conserva la velocidad horizontal. Si no, la cambia poco a poco.
 func _mover_con_impulso(direccion: float, delta: float) -> void:
+	velocity.x += _aceleracion_viento() * delta
 	if direccion == 0.0:
 		return
 	if signf(direccion) == signf(velocity.x) and absf(velocity.x) > velocidad:
@@ -215,6 +230,20 @@ func _empujar_bloques(direccion: float) -> void:
 		# La normal apunta hacia el jugador: de lado es casi horizontal y contraria al paso.
 		if bloque != null and colision.get_normal().x * signf(direccion) < -0.9:
 			bloque.empujar(direccion)
+
+
+func _arrastre_viento() -> float:
+	var total := 0.0
+	for zona in _vientos:
+		total += zona.arrastre_actual()
+	return total
+
+
+func _aceleracion_viento() -> float:
+	var total := 0.0
+	for zona in _vientos:
+		total += zona.aceleracion_actual()
+	return total
 
 
 ## Posición de la mano que sujeta la liana, relativa a los pies.
