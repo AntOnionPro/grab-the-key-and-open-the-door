@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fantasma/fantasma.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://btifrnyoajv5i" path="res://jugador/kip_frames.tres" id="2_frames"]
+
+[node name="Fantasma" type="Node2D"]
+modulate = Color(1.3, 1.9, 2.4, 0.1675)
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = ExtResource("2_frames")
+animation = &"inactivo"

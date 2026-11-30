@@ -79,6 +79,15 @@ layout_mode = 2
 focus_mode = 0
 text = "SALIR"
 
+[node name="BotonFantasma" type="Button" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 161.0
+offset_right = 116.0
+offset_bottom = 178.0
+focus_mode = 0
+text = "FANTASMA: SÍ"
+
 [node name="Creditos" type="Label" parent="."]
 layout_mode = 0
 offset_left = 249.0

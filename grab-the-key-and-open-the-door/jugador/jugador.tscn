@@ -4,12 +4,14 @@
 [ext_resource type="SpriteFrames" uid="uid://btifrnyoajv5i" path="res://jugador/kip_frames.tres" id="2_frames"]
 [ext_resource type="AudioStream" uid="uid://khytmdlo4cds" path="res://jugador/salto.wav" id="3_salto"]
 [ext_resource type="AudioStream" uid="uid://b3mhk2df03yle" path="res://jugador/dano.wav" id="4_dano"]
+[ext_resource type="PackedScene" path="res://fantasma/fantasma.tscn" id="5_fantasma"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
 size = Vector2(8, 14)
 
 [node name="Jugador" type="CharacterBody2D" unique_id=2076566716]
 script = ExtResource("1_script")
+escena_fantasma = ExtResource("5_fantasma")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1772747171]
 position = Vector2(0, -8)
