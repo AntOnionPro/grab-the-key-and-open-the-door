@@ -52,6 +52,8 @@ var _ocupada := false
 var _espera := 0.0
 ## Jugador que está tocando la zona de la liana, o null.
 var _jugador_cerca: Jugador = null
+## Zonas de viento que la tocan.
+var _vientos: Array[ZonaViento] = []
 
 @onready var _zona: Area2D = $Zona
 @onready var _colision: CollisionShape2D = $Zona/Colision
@@ -133,11 +135,23 @@ func soltar() -> Vector2:
 	return velocidad
 
 
-## Péndulo: la gravedad lo regresa al centro, ←/→ lo empujan hacia cada lado y la amortiguación
-## lo va frenando.
+## La llama la zona de viento cuando la liana la toca.
+func entrar_al_viento(zona: ZonaViento) -> void:
+	_vientos.append(zona)
+
+
+## La llama la zona de viento cuando la liana deja de tocarla.
+func salir_del_viento(zona: ZonaViento) -> void:
+	_vientos.erase(zona)
+
+
+## Péndulo: la gravedad lo regresa al centro, ←/→ lo empujan hacia cada lado, el viento lo
+## inclina y la amortiguación lo va frenando.
 func _avanzar(empuje: float, radio: float, delta: float) -> void:
-	var aceleracion := (-gravedad * sin(_angulo) + empuje * impulso) / radio
-	_velocidad_angular += aceleracion * delta
+	var fuerza := -gravedad * sin(_angulo) + empuje * impulso
+	for zona in _vientos:
+		fuerza += zona.aceleracion_actual() * cos(_angulo)
+	_velocidad_angular += fuerza / radio * delta
 	var freno := amortiguacion if _ocupada else amortiguacion_sola
 	_velocidad_angular *= maxf(1.0 - freno * delta, 0.0)
 	_angulo += _velocidad_angular * delta
