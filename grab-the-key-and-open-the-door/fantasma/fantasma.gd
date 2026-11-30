@@ -6,8 +6,8 @@ extends Node2D
 ## Es solo visual: no tiene colisión ni activa, sostiene o mueve nada del nivel. Repite las
 ## posiciones una y otra vez, y entre vueltas se queda un momento donde recibió el golpe.
 ##
-## Lo crea el jugador en todos los niveles. El intento se guarda en GestorNiveles, que no se
-## reinicia al recargar el nivel.
+## Lo crea el jugador en todos los niveles, si la opción del menú está encendida. El intento se
+## guarda en GestorNiveles, que no se reinicia al recargar el nivel.
 
 ## Segundos que se queda donde terminó el intento, con la pose de herido.
 const PAUSA_FINAL := 1.0

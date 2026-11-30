@@ -65,8 +65,9 @@ func _ready() -> void:
 	_velocidad_salto = -2.0 * altura_salto / tiempo_hasta_cima
 	_velocidad_salto_liana = -sqrt(2.0 * _gravedad * altura_salto_liana)
 
-	# El nivel todavía se está armando y no acepta hijos nuevos: se agrega al terminar.
-	_crear_fantasma.call_deferred()
+	if GestorNiveles.fantasma_activo:
+		# El nivel todavía se está armando y no acepta hijos nuevos: se agrega al terminar.
+		_crear_fantasma.call_deferred()
 
 
 func _physics_process(delta: float) -> void:

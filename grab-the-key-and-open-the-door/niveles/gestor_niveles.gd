@@ -1,7 +1,7 @@
 extends Node
 ## Sabe qué niveles hay, en qué orden y cuál se está jugando, y hace los cambios de escena
 ## entre el menú, los niveles y Game Over. También lleva los corazones que le quedan al
-## jugador en el nivel actual.
+## jugador en el nivel actual y las opciones que se eligen en el menú.
 ##
 ## Es un autoload (Proyecto → Configuración del proyecto → Globales) con el nombre
 ## GestorNiveles, así que existe en todas las escenas y no se reinicia al cambiar de nivel.
@@ -20,6 +20,11 @@ const NIVELES: Array[String] = [
 const ESCENA_MENU := "res://menu/menu.tscn"
 const ESCENA_GAME_OVER := "res://game_over/game_over.tscn"
 
+## Archivo donde se guardan las opciones, para que sigan igual al volver a abrir el juego.
+const ARCHIVO_OPCIONES := "user://opciones.cfg"
+const SECCION_AYUDAS := "ayudas"
+const OPCION_FANTASMA := "fantasma"
+
 ## Corazones con los que el jugador empieza cada nivel.
 const CORAZONES_INICIALES := 3
 
@@ -31,6 +36,23 @@ var corazones := CORAZONES_INICIALES
 ## Último intento en el nivel actual, para el fantasma; null si no hay. Vive aquí porque el nivel
 ## se recarga al reaparecer.
 var grabacion: Grabacion = null
+## true si el fantasma del intento anterior aparece en los niveles.
+var fantasma_activo := true
+
+
+func _ready() -> void:
+	var opciones := ConfigFile.new()
+	# La primera vez el archivo no existe y se quedan los valores de fábrica.
+	if opciones.load(ARCHIVO_OPCIONES) == OK:
+		fantasma_activo = opciones.get_value(SECCION_AYUDAS, OPCION_FANTASMA, true)
+
+
+## Enciende o apaga el fantasma y lo guarda. La llama el menú.
+func cambiar_fantasma(activo: bool) -> void:
+	fantasma_activo = activo
+	var opciones := ConfigFile.new()
+	opciones.set_value(SECCION_AYUDAS, OPCION_FANTASMA, activo)
+	opciones.save(ARCHIVO_OPCIONES)
 
 
 ## Número del nivel actual contando desde 1, para mostrarlo en pantalla.
