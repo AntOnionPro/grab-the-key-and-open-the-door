@@ -122,6 +122,11 @@ func recibir_dano() -> void:
 	GestorNiveles.reaparecer()
 
 
+## true mientras está colgado de una liana.
+func esta_colgado() -> bool:
+	return _liana != null
+
+
 ## Solo se puede agarrar de una liana en el aire, sin estar ya colgado ni herido.
 func puede_agarrarse() -> bool:
 	return _liana == null and not _herido and not is_on_floor()
