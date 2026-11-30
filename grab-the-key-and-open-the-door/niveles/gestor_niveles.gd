@@ -28,6 +28,9 @@ var indice_actual := 0
 ## Corazones que le quedan al jugador en el nivel actual. Vuelven a CORAZONES_INICIALES
 ## cada vez que se carga un nivel, pero no al reaparecer.
 var corazones := CORAZONES_INICIALES
+## Último intento en el nivel actual, para el fantasma; null si no hay. Vive aquí porque el nivel
+## se recarga al reaparecer.
+var grabacion: Grabacion = null
 
 
 ## Número del nivel actual contando desde 1, para mostrarlo en pantalla.
@@ -78,4 +81,5 @@ func reaparecer() -> void:
 
 func _cargar_nivel_actual() -> void:
 	corazones = CORAZONES_INICIALES
+	grabacion = null
 	get_tree().change_scene_to_file(NIVELES[indice_actual])

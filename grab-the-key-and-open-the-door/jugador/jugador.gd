@@ -37,6 +37,8 @@ const HOLGURA_SUBIDA := 6.0
 @export var control_aire: float = 240.0
 ## Velocidad al subir o bajar por una liana, en píxeles por segundo.
 @export var velocidad_trepar: float = 40.0
+## Escena del fantasma del intento anterior.
+@export var escena_fantasma: PackedScene
 
 ## true cuando ya tomó la llave del nivel. Lo pone la llave y lo revisa la puerta.
 var tiene_llave := false
@@ -62,6 +64,9 @@ func _ready() -> void:
 	_gravedad = 2.0 * altura_salto / pow(tiempo_hasta_cima, 2)
 	_velocidad_salto = -2.0 * altura_salto / tiempo_hasta_cima
 	_velocidad_salto_liana = -sqrt(2.0 * _gravedad * altura_salto_liana)
+
+	# El nivel todavía se está armando y no acepta hijos nuevos: se agrega al terminar.
+	_crear_fantasma.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -215,3 +220,12 @@ func _actualizar_animacion(direccion: float) -> void:
 		_sprite.play("caminar")
 	else:
 		_sprite.play("inactivo")
+
+
+## Lo pone junto al jugador en el nivel y no como hijo suyo, para que no se mueva con él; antes
+## que el jugador, para que se dibuje detrás.
+func _crear_fantasma() -> void:
+	var fantasma := escena_fantasma.instantiate() as Fantasma
+	fantasma.jugador = self
+	add_sibling(fantasma)
+	get_parent().move_child(fantasma, get_index())
