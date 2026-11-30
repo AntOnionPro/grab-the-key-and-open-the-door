@@ -1,0 +1,88 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_drcax"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_47lxr"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_qd85t"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_xfpk8"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_1hiev"]
+[ext_resource type="PackedScene" path="res://obstaculos/liana.tscn" id="8_8d068"]
+[ext_resource type="PackedScene" path="res://mecanismos/portal.tscn" id="10_uqipq"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="12_c7ihk"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="17_2rglg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5f6x"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpbpy"]
+size = Vector2(16, 180)
+
+[node name="PruebaPortales" type="Node2D" unique_id=75932206]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=2112662180]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_drcax")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=595721536]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+theme = ExtResource("2_47lxr")
+text = "ENTRA CON IMPULSO"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1903831847]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAACAAAAAAADAAMAAAADAAAAAAAEAAMAAAADAAAAAAAFAAMAAAAEAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAABAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAABAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAABAAAAAAAJAAIAAAABAAAAAAAJAAMAAAABAAAAAAAJAAQAAAABAAAAAAAJAAUAAAABAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAJAAgAAAABAAAAAAAJAAkAAAABAAAAAAAJAAoAAAABAAAAAAAJAAsAAAABAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAABAAAAAAARAAoAAAAAAAAAAAARAAsAAAABAAAAAAASAAoAAAAAAAAAAAASAAsAAAABAAAAAAATAAoAAAAAAAAAAAATAAsAAAABAAAAAAA=")
+tile_set = ExtResource("3_qd85t")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=534956969]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=411081077]
+shape = SubResource("RectangleShape2D_l5f6x")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=994887041]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=49188323]
+shape = SubResource("RectangleShape2D_wpbpy")
+
+[node name="Puerta" type="Area2D" parent="." unique_id=279713920 instance=ExtResource("4_xfpk8")]
+position = Vector2(12, 48)
+
+[node name="Llave" type="Area2D" parent="." unique_id=1269237815 instance=ExtResource("6_1hiev")]
+position = Vector2(290, 150)
+
+[node name="Liana" type="Node2D" parent="." unique_id=230843644 instance=ExtResource("8_8d068")]
+position = Vector2(64, 54)
+tramos = 4
+
+[node name="AzulA" type="Area2D" parent="." unique_id=1068133702 node_paths=PackedStringArray("destino") instance=ExtResource("10_uqipq")]
+position = Vector2(134, 104)
+destino = NodePath("../AzulB")
+alto = 56.0
+
+[node name="AzulB" type="Area2D" parent="." unique_id=465565237 node_paths=PackedStringArray("destino") instance=ExtResource("10_uqipq")]
+position = Vector2(192, 64)
+destino = NodePath("../AzulA")
+alto = 56.0
+
+[node name="RojoA" type="Area2D" parent="." unique_id=1173122228 node_paths=PackedStringArray("destino") instance=ExtResource("10_uqipq")]
+position = Vector2(312, 160)
+destino = NodePath("../RojoB")
+color = Color(1, 0.5, 0.4, 1)
+
+[node name="RojoB" type="Area2D" parent="." unique_id=986755141 instance=ExtResource("10_uqipq")]
+position = Vector2(8, 160)
+color = Color(1, 0.5, 0.4, 1)
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("12_c7ihk")]
+position = Vector2(24, 160)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1809928595 instance=ExtResource("17_2rglg")]
+
+[editable path="Jugador"]
