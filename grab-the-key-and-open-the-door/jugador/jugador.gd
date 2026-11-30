@@ -57,6 +57,7 @@ var _con_impulso_liana := false
 
 
 func _ready() -> void:
+	add_to_group(CapaAlterna.GRUPO_OCUPANTES)
 	# Con la altura y el tiempo del salto se calculan la gravedad y la velocidad inicial
 	# (tiro vertical). Así el salto se ajusta en píxeles y segundos, no probando números.
 	_gravedad = 2.0 * altura_salto / pow(tiempo_hasta_cima, 2)
