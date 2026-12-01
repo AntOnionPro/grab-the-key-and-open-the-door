@@ -1,0 +1,122 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://obstaculos/bloque_empujable.tscn" id="bloque"]
+[ext_resource type="Script" path="res://mecanismos/capa_alterna.gd" id="capa"]
+[ext_resource type="Texture2D" path="res://niveles/fondo_interior.png" id="fondo"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://obstaculos/liana.tscn" id="liana"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="llave"]
+[ext_resource type="PackedScene" path="res://obstaculos/piedra.tscn" id="piedra"]
+[ext_resource type="PackedScene" path="res://mecanismos/placa.tscn" id="placa"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="puerta"]
+[ext_resource type="TileSet" path="res://niveles/tiles_interior.tres" id="tiles"]
+
+[sub_resource type="RectangleShape2D" id="pared"]
+size = Vector2(16, 180)
+
+[node name="Nivel6" type="Node2D" unique_id=1961666943]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1706571710]
+offset_right = 768.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("fondo")
+stretch_mode = 1
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1308854927]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAQAAAACAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAAGAAQAAAADAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAQAAAADAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAABAAAAAAAIAAQAAAAEAAAAAAAKAAQAAAACAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAQAAAADAAAAAAALAAoAAAAAAAAAAAALAAsAAAABAAAAAAAMAAQAAAAEAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAABAAAAAAANAAAAAAAFAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAAAAAAFAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAAAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAABAAAAAAAPAAMAAAABAAAAAAAPAAQAAAABAAAAAAAPAAUAAAAFAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAARAAYAAAACAAAAAAARAAoAAAAAAAAAAAARAAsAAAABAAAAAAASAAAAAAAFAAAAAAASAAYAAAADAAAAAAASAAoAAAAAAAAAAAASAAsAAAABAAAAAAATAAAAAAAFAAAAAAATAAYAAAADAAAAAAATAAoAAAAAAAAAAAATAAsAAAABAAAAAAAUAAAAAAAFAAAAAAAUAAYAAAADAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAABAAAAAAAVAAAAAAAFAAAAAAAVAAYAAAADAAAAAAAVAAoAAAAAAAAAAAAVAAsAAAABAAAAAAAWAAAAAAAFAAAAAAAWAAYAAAADAAAAAAAXAAAAAAAFAAAAAAAXAAYAAAADAAAAAAAYAAAAAAAFAAAAAAAYAAYAAAADAAAAAAAYAAoAAAAAAAAAAAAYAAsAAAABAAAAAAAZAAAAAAAFAAAAAAAZAAYAAAADAAAAAAAZAAoAAAAAAAAAAAAZAAsAAAABAAAAAAAaAAAAAAAFAAAAAAAaAAYAAAADAAAAAAAaAAoAAAAAAAAAAAAaAAsAAAABAAAAAAAbAAAAAAAFAAAAAAAbAAYAAAADAAAAAAAbAAoAAAAAAAAAAAAbAAsAAAABAAAAAAAcAAAAAAAFAAAAAAAcAAYAAAADAAAAAAAcAAoAAAAAAAAAAAAcAAsAAAABAAAAAAAdAAAAAAAFAAAAAAAdAAYAAAADAAAAAAAdAAoAAAAAAAAAAAAdAAsAAAABAAAAAAAeAAAAAAAFAAAAAAAeAAYAAAADAAAAAAAeAAoAAAAAAAAAAAAeAAsAAAABAAAAAAAfAAAAAAAFAAAAAAAfAAYAAAAEAAAAAAAfAAoAAAAAAAAAAAAfAAsAAAABAAAAAAAgAAAAAAAFAAAAAAAhAAAAAAAFAAAAAAAiAAAAAAAFAAAAAAAjAAAAAAAFAAAAAAAjAAoAAAAAAAAAAAAjAAsAAAABAAAAAAAkAAAAAAAFAAAAAAAkAAoAAAAAAAAAAAAkAAsAAAABAAAAAAAlAAAAAAAFAAAAAAAlAAoAAAAAAAAAAAAlAAsAAAABAAAAAAAmAAAAAAABAAAAAAAmAAEAAAABAAAAAAAmAAIAAAABAAAAAAAmAAMAAAABAAAAAAAmAAQAAAABAAAAAAAmAAUAAAABAAAAAAAmAAYAAAAFAAAAAAAmAAoAAAAAAAAAAAAmAAsAAAABAAAAAAAnAAAAAAAFAAAAAAAnAAoAAAAAAAAAAAAnAAsAAAABAAAAAAAoAAAAAAAFAAAAAAAoAAoAAAAAAAAAAAAoAAsAAAABAAAAAAApAAAAAAAFAAAAAAApAAoAAAAAAAAAAAApAAsAAAABAAAAAAAqAAAAAAAFAAAAAAAqAAoAAAAAAAAAAAAqAAsAAAABAAAAAAArAAAAAAAFAAAAAAAsAAAAAAAFAAAAAAAtAAAAAAAFAAAAAAAtAAoAAAAAAAAAAAAtAAsAAAABAAAAAAAuAAAAAAAFAAAAAAAuAAoAAAAAAAAAAAAuAAsAAAABAAAAAAAvAAAAAAAFAAAAAAAvAAoAAAAAAAAAAAAvAAsAAAABAAAAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=1715894334]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1546789427]
+shape = SubResource("pared")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1119656388]
+position = Vector2(776, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=628835324]
+shape = SubResource("pared")
+
+[node name="Puerta" parent="." unique_id=362946435 instance=ExtResource("puerta")]
+position = Vector2(748, 160)
+
+[node name="Llave" parent="." unique_id=567458531 instance=ExtResource("llave")]
+position = Vector2(96, 54)
+
+[node name="PiedraInicio" parent="." unique_id=1753291038 instance=ExtResource("piedra")]
+position = Vector2(96, 160)
+
+[node name="PiedraLlave" parent="." unique_id=230967443 instance=ExtResource("piedra")]
+position = Vector2(136, 64)
+
+[node name="PiedraFinal" parent="." unique_id=681847005 instance=ExtResource("piedra")]
+position = Vector2(648, 160)
+
+[node name="Liana" parent="." unique_id=1631702180 instance=ExtResource("liana")]
+position = Vector2(184, 66)
+tramos = 2
+
+[node name="PlacaVerde" parent="." unique_id=1535557703 instance=ExtResource("placa")]
+position = Vector2(464, 160)
+color = Color(0.45, 1, 0.6, 1)
+
+[node name="PlacaVerdeMedio" parent="." unique_id=258805609 instance=ExtResource("placa")]
+position = Vector2(312, 160)
+color = Color(0.45, 1, 0.6, 1)
+
+[node name="PlacaAzul" parent="." unique_id=782140024 instance=ExtResource("placa")]
+position = Vector2(368, 96)
+color = Color(0.4, 0.75, 1, 1)
+
+[node name="PlacaRosa" parent="." unique_id=785624991 instance=ExtResource("placa")]
+position = Vector2(312, 96)
+color = Color(1, 0.5, 0.85, 1)
+
+[node name="PlacaAmarilla" parent="." unique_id=638138615 instance=ExtResource("placa")]
+position = Vector2(488, 96)
+color = Color(1, 0.9, 0.35, 1)
+
+[node name="Puente1" type="TileMapLayer" parent="." unique_id=842996630 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.6, 1.125, 1.5, 1)
+tile_map_data = PackedByteArray("AAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("tiles")
+script = ExtResource("capa")
+activadores = [NodePath("../PlacaAzul")]
+solida_al_inicio = false
+
+[node name="Puente2" type="TileMapLayer" parent="." unique_id=2081171473 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(1.5, 0.75, 1.275, 1)
+tile_map_data = PackedByteArray("AAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("tiles")
+script = ExtResource("capa")
+activadores = [NodePath("../PlacaRosa")]
+solida_al_inicio = false
+
+[node name="Escalon" type="TileMapLayer" parent="." unique_id=1508016128 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.675, 1.5, 0.9, 1)
+tile_map_data = PackedByteArray("AAAhAAgAAAACAAAAAAAiAAgAAAAEAAAAAAA=")
+tile_set = ExtResource("tiles")
+script = ExtResource("capa")
+activadores = [NodePath("../PlacaVerde"), NodePath("../PlacaVerdeMedio")]
+solida_al_inicio = false
+
+[node name="Reja" type="TileMapLayer" parent="." unique_id=1828430567 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(1.5, 1.35, 0.525, 1)
+tile_map_data = PackedByteArray("AAAmAAcAAAABAAAAAAAmAAgAAAABAAAAAAAmAAkAAAABAAAAAAA=")
+tile_set = ExtResource("tiles")
+script = ExtResource("capa")
+activadores = [NodePath("../PlacaAmarilla")]
+
+[node name="Bloque1" parent="." unique_id=1875675432 instance=ExtResource("bloque")]
+position = Vector2(424, 160)
+
+[node name="Bloque2" parent="." unique_id=1971114455 instance=ExtResource("bloque")]
+position = Vector2(424, 96)
+
+[node name="Jugador" parent="." unique_id=956376414 instance=ExtResource("jugador")]
+position = Vector2(24, 160)
+
+[node name="HUD" parent="." unique_id=1740290033 instance=ExtResource("hud")]
