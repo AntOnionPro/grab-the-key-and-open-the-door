@@ -1,7 +1,8 @@
 extends Node
 ## Sabe qué niveles hay, en qué orden y cuál se está jugando, y hace los cambios de escena
 ## entre el menú, los niveles y Game Over. También lleva los corazones que le quedan al
-## jugador en el nivel actual y las opciones que se eligen en el menú.
+## jugador en el nivel actual, el tiempo y los reintentos de la partida, y las opciones que se
+## eligen en el menú.
 ##
 ## Es un autoload (Proyecto → Configuración del proyecto → Globales) con el nombre
 ## GestorNiveles, así que existe en todas las escenas y no se reinicia al cambiar de nivel.
@@ -38,6 +39,16 @@ var corazones := CORAZONES_INICIALES
 var grabacion: Grabacion = null
 ## true si el fantasma del intento anterior aparece en los niveles.
 var fantasma_activo := true
+## Veces que se eligió REINTENTAR en Game Over en la partida actual. Perder un corazón y
+## reaparecer no cuenta.
+var reintentos := 0
+
+## Segundos de la partida que ya se contaron, sin el tramo que está corriendo.
+var _tiempo_acumulado := 0.0
+## Cuándo empezó a correr el tiempo, en microsegundos desde que se abrió el juego
+## (Time.get_ticks_usec()), o -1 si está detenido. Se usa el reloj del sistema y no la suma de
+## los delta, para que el tiempo no se desfase en una partida larga.
+var _inicio_tramo := -1
 
 
 func _ready() -> void:
@@ -60,8 +71,20 @@ func numero_nivel() -> int:
 	return indice_actual + 1
 
 
+## Segundos que lleva la partida. Solo cuenta el tiempo dentro de los niveles: no corre en
+## Game Over ni en la pantalla de fin.
+func tiempo_partida() -> float:
+	if _inicio_tramo < 0:
+		return _tiempo_acumulado
+	return _tiempo_acumulado + (Time.get_ticks_usec() - _inicio_tramo) / 1000000.0
+
+
+## Empieza una partida nueva desde el nivel 1, con el tiempo y los reintentos en 0.
 func iniciar_partida() -> void:
 	indice_actual = 0
+	reintentos = 0
+	_tiempo_acumulado = 0.0
+	_inicio_tramo = -1
 	_cargar_nivel_actual()
 
 
@@ -74,17 +97,21 @@ func siguiente_nivel() -> void:
 		ir_al_menu()
 
 
-## Vuelve a empezar el nivel actual con todos los corazones. La llama Game Over.
+## Vuelve a empezar el nivel actual con todos los corazones y cuenta un reintento. La llama
+## Game Over.
 func reintentar_nivel() -> void:
+	reintentos += 1
 	_cargar_nivel_actual()
 
 
 func ir_al_menu() -> void:
+	_detener_tiempo()
 	get_tree().change_scene_to_file(ESCENA_MENU)
 
 
 ## La llama reaparecer() cuando el jugador se quedó sin corazones.
 func mostrar_game_over() -> void:
+	_detener_tiempo()
 	get_tree().change_scene_to_file(ESCENA_GAME_OVER)
 
 
@@ -109,4 +136,18 @@ func reaparecer() -> void:
 func _cargar_nivel_actual() -> void:
 	corazones = CORAZONES_INICIALES
 	grabacion = null
+	_correr_tiempo()
 	get_tree().change_scene_to_file(NIVELES[indice_actual])
+
+
+## Hace correr el tiempo de la partida. Si ya corría, no hace nada.
+func _correr_tiempo() -> void:
+	if _inicio_tramo < 0:
+		_inicio_tramo = Time.get_ticks_usec()
+
+
+## Detiene el tiempo de la partida y suma el tramo que estaba corriendo.
+func _detener_tiempo() -> void:
+	if _inicio_tramo >= 0:
+		_tiempo_acumulado = tiempo_partida()
+		_inicio_tramo = -1
