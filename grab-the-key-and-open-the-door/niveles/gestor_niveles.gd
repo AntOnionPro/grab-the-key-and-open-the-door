@@ -1,8 +1,8 @@
 extends Node
 ## Sabe qué niveles hay, en qué orden y cuál se está jugando, y hace los cambios de escena
-## entre el menú, los niveles y Game Over. También lleva los corazones que le quedan al
-## jugador en el nivel actual, el tiempo y los reintentos de la partida, y las opciones que se
-## eligen en el menú.
+## entre el menú, los niveles, Game Over y la pantalla de fin. También lleva los corazones que
+## le quedan al jugador en el nivel actual, el tiempo y los reintentos de la partida, y las
+## opciones que se eligen en el menú.
 ##
 ## Es un autoload (Proyecto → Configuración del proyecto → Globales) con el nombre
 ## GestorNiveles, así que existe en todas las escenas y no se reinicia al cambiar de nivel.
@@ -20,6 +20,7 @@ const NIVELES: Array[String] = [
 
 const ESCENA_MENU := "res://menu/menu.tscn"
 const ESCENA_GAME_OVER := "res://game_over/game_over.tscn"
+const ESCENA_FIN_JUEGO := "res://fin_juego/fin_juego.tscn"
 
 ## Archivo donde se guardan las opciones, para que sigan igual al volver a abrir el juego.
 const ARCHIVO_OPCIONES := "user://opciones.cfg"
@@ -93,8 +94,9 @@ func siguiente_nivel() -> void:
 		indice_actual += 1
 		_cargar_nivel_actual()
 	else:
-		# Fin del juego: se regresa al menú (GDD, Guión).
-		ir_al_menu()
+		# Fin del juego (GDD, Guión): se detiene el tiempo y se muestra la pantalla de fin.
+		_detener_tiempo()
+		get_tree().change_scene_to_file(ESCENA_FIN_JUEGO)
 
 
 ## Vuelve a empezar el nivel actual con todos los corazones y cuenta un reintento. La llama
