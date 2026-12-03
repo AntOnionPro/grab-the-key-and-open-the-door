@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://clxlg13rh3be0"]
 
-[ext_resource type="Script" path="res://obstaculos/zona_viento.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bornat7boriib" path="res://obstaculos/zona_viento.gd" id="1_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_viento"]
 size = Vector2(64, 64)
 
-[node name="ZonaViento" type="Area2D"]
+[node name="ZonaViento" type="Area2D" unique_id=1261469429]
 script = ExtResource("1_script")
 
-[node name="Colision" type="CollisionShape2D" parent="."]
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1667636662]
 position = Vector2(32, 32)
 shape = SubResource("RectangleShape2D_viento")

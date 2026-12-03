@@ -16,6 +16,15 @@ const TOTAL_NIVELES := 10
 ## Escenas de los niveles, en orden. Cada nivel nuevo se agrega al final de la lista.
 const NIVELES: Array[String] = [
 	"res://niveles/nivel_1.tscn",
+	"res://niveles/nivel_2.tscn",
+	"res://niveles/nivel_3.tscn",
+	"res://niveles/nivel_4.tscn",
+	"res://niveles/nivel_5.tscn",
+	"res://niveles/nivel_6.tscn",
+	"res://niveles/nivel_7.tscn",
+	"res://niveles/nivel_8.tscn",
+	"res://niveles/nivel_9.tscn",
+	"res://niveles/nivel_10.tscn",
 ]
 
 const ESCENA_MENU := "res://menu/menu.tscn"
