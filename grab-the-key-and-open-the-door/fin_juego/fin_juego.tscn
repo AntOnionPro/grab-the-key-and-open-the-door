@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fin_juego/fin_juego.gd" id="1_script"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_tema"]
+[ext_resource type="Texture2D" path="res://niveles/fondo_cima.png" id="3_fondo"]
+[ext_resource type="Texture2D" path="res://niveles/cumbre_sol.png" id="4_cumbre"]
+[ext_resource type="TileSet" path="res://niveles/tiles_cima.tres" id="5_tiles"]
+[ext_resource type="Texture2D" path="res://puerta/puerta.png" id="6_puerta"]
+[ext_resource type="Texture2D" path="res://jugador/kip.png" id="7_kip"]
+[ext_resource type="Texture2D" path="res://fin_juego/titulo_fin_juego.png" id="8_titulo"]
+
+[node name="FinJuego" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_script")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("3_fondo")
+stretch_mode = 1
+
+[node name="Cumbre" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = ExtResource("4_cumbre")
+
+[node name="Suelo" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAABAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAABAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAoAAAAAAAAAAAALAAsAAAABAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAABAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAABAAAAAAARAAoAAAAAAAAAAAARAAsAAAABAAAAAAASAAoAAAAAAAAAAAASAAsAAAABAAAAAAATAAoAAAAAAAAAAAATAAsAAAABAAAAAAA=")
+tile_set = ExtResource("5_tiles")
+
+[node name="Puerta" type="Sprite2D" parent="."]
+position = Vector2(304, 144)
+texture = ExtResource("6_puerta")
+hframes = 2
+frame = 1
+
+[node name="Kip" type="Sprite2D" parent="."]
+position = Vector2(280, 152)
+texture = ExtResource("7_kip")
+hframes = 8
+
+[node name="Titulo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 190.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("8_titulo")
+
+[node name="Datos" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 34.0
+offset_right = 216.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Niveles" type="Label" parent="Datos"]
+layout_mode = 2
+text = "1 / 10 NIVELES"
+
+[node name="Tiempo" type="Label" parent="Datos"]
+layout_mode = 2
+text = "TIEMPO: 0:00"
+
+[node name="Reintentos" type="Label" parent="Datos"]
+layout_mode = 2
+text = "REINTENTOS: 0"
+
+[node name="Creditos" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 76.0
+offset_right = 216.0
+offset_bottom = 156.0
+mouse_filter = 2
+
+[node name="Texto" type="RichTextLabel" parent="Creditos"]
+layout_mode = 0
+offset_right = 204.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.933333, 0.933333, 0.941176, 1)
+theme_override_colors/font_shadow_color = Color(0.160784, 0.156863, 0.235294, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+bbcode_enabled = true
+text = "[center][color=#f6ec40]DESARROLLO Y PROGRAMACIÓN[/color]
+ANTONIO DE JESUS ZAMORANO
+JESÚS EFRÉN CAMPUZANO
+
+[color=#f6ec40]ARTE Y SPRITES[/color]
+RECURSOS DE USO LIBRE
+Y CREACIÓN PROPIA
+
+[color=#f6ec40]AUDIO[/color]
+MÚSICA DE CREACIÓN PROPIA
+EFECTOS DE USO LIBRE
+Y CREACIÓN PROPIA
+
+[color=#f6ec40]UNIVERSIDAD TECNOLÓGICA[/color]
+[color=#f6ec40]DE HERMOSILLO - UTH[/color]
+NOVIEMBRE 2026[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="BotonVolver" type="Button" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 162.0
+offset_right = 136.0
+offset_bottom = 179.0
+focus_mode = 0
+text = "VOLVER AL MENÚ"
