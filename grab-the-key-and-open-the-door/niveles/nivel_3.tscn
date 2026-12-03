@@ -1,0 +1,87 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_0467b"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="2_oid7g"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="3_14j4o"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="4_h348q"]
+[ext_resource type="PackedScene" path="res://obstaculos/piedra.tscn" id="5_9zt96"]
+[ext_resource type="PackedScene" path="res://obstaculos/zona_viento.tscn" id="6_4z1ms"]
+[ext_resource type="PackedScene" path="res://mecanismos/portal.tscn" id="7_racj3"]
+[ext_resource type="PackedScene" uid="uid://bu6rgktvakr22" path="res://jugador/jugador.tscn" id="8_75xmq"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="9_53651"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
+size = Vector2(16, 180)
+
+[node name="Nivel3" type="Node2D" unique_id=1207947992]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1435709118]
+offset_right = 768.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_0467b")
+stretch_mode = 1
+
+[node name="VientoContra" parent="." unique_id=1958339390 node_paths=PackedStringArray("activadores") instance=ExtResource("6_4z1ms")]
+modulate = Color(1, 0.85, 0.3, 1)
+position = Vector2(144, 80)
+tamano = Vector2(80, 100)
+arrastre = -40.0
+aceleracion = -240.0
+activadores = [NodePath("../Llave")]
+
+[node name="VientoFavor1" parent="." unique_id=82198289 instance=ExtResource("6_4z1ms")]
+position = Vector2(296, 80)
+tamano = Vector2(104, 100)
+
+[node name="VientoFavor2" parent="." unique_id=1795424188 instance=ExtResource("6_4z1ms")]
+position = Vector2(488, 80)
+tamano = Vector2(120, 100)
+arrastre = 60.0
+aceleracion = 360.0
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=632918770]
+tile_map_data = PackedByteArray("AAAAAAMAAAACAAAAAAABAAMAAAADAAAAAAACAAMAAAADAAAAAAADAAMAAAADAAAAAAAEAAMAAAADAAAAAAAFAAMAAAAEAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAAAAoAAAABAAAAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAAEAAoAAAABAAAAAAAFAAoAAAABAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAoAAAABAAAAAAAJAAoAAAABAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAZAAoAAAAAAAAAAAAaAAoAAAAAAAAAAAAbAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAdAAoAAAAAAAAAAAAeAAoAAAAAAAAAAAAfAAoAAAAAAAAAAAAlAAoAAAAAAAAAAAAmAAoAAAAAAAAAAAAnAAoAAAAAAAAAAAAoAAoAAAAAAAAAAAApAAoAAAAAAAAAAAAqAAoAAAAAAAAAAAArAAoAAAAAAAAAAAAsAAoAAAAAAAAAAAAtAAoAAAAAAAAAAAAuAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAsAAAABAAAAAAACAAsAAAABAAAAAAADAAsAAAABAAAAAAAEAAsAAAABAAAAAAAFAAsAAAABAAAAAAAGAAsAAAABAAAAAAAHAAsAAAABAAAAAAAIAAsAAAABAAAAAAAJAAsAAAABAAAAAAANAAsAAAABAAAAAAAOAAsAAAABAAAAAAAPAAsAAAABAAAAAAAQAAsAAAABAAAAAAARAAsAAAABAAAAAAASAAsAAAABAAAAAAATAAsAAAABAAAAAAAYAAsAAAABAAAAAAAZAAsAAAABAAAAAAAaAAsAAAABAAAAAAAbAAsAAAABAAAAAAAcAAsAAAABAAAAAAAdAAsAAAABAAAAAAAeAAsAAAABAAAAAAAfAAsAAAABAAAAAAAlAAsAAAABAAAAAAAmAAsAAAABAAAAAAAnAAsAAAABAAAAAAAoAAsAAAABAAAAAAApAAsAAAABAAAAAAAqAAsAAAABAAAAAAArAAsAAAABAAAAAAAsAAsAAAABAAAAAAAtAAsAAAABAAAAAAAuAAsAAAABAAAAAAA=")
+tile_set = ExtResource("2_oid7g")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=690015955]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=992807868]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1978838123]
+position = Vector2(776, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=1753544754]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="Puerta" parent="." unique_id=221256532 instance=ExtResource("3_14j4o")]
+position = Vector2(736, 160)
+
+[node name="Llave" parent="." unique_id=951566439 instance=ExtResource("4_h348q")]
+position = Vector2(24, 38)
+
+[node name="PiedraIsla1" parent="." unique_id=1490331629 instance=ExtResource("5_9zt96")]
+position = Vector2(264, 160)
+
+[node name="PiedraIsla2a" parent="." unique_id=1548711649 instance=ExtResource("5_9zt96")]
+position = Vector2(440, 160)
+
+[node name="PiedraIsla2b" parent="." unique_id=1695955115 instance=ExtResource("5_9zt96")]
+position = Vector2(452, 160)
+
+[node name="PiedraFinal" parent="." unique_id=2076350848 instance=ExtResource("5_9zt96")]
+position = Vector2(672, 160)
+
+[node name="PortalSubida" parent="." unique_id=1116326317 node_paths=PackedStringArray("destino") instance=ExtResource("7_racj3")]
+position = Vector2(10, 144)
+destino = NodePath("../PortalLlave")
+
+[node name="PortalLlave" parent="." unique_id=565835666 instance=ExtResource("7_racj3")]
+position = Vector2(80, 48)
+
+[node name="Jugador" parent="." unique_id=982639797 instance=ExtResource("8_75xmq")]
+position = Vector2(40, 144)
+
+[node name="HUD" parent="." unique_id=1989916760 instance=ExtResource("9_53651")]

@@ -6,7 +6,11 @@ extends CharacterBody2D
 ## suelta con Espacio. Desde lo alto de una liana, con ↑ se sube a la plataforma de la que cuelga.
 ##
 ## El origen de la escena está en los pies, para colocarlo en un nivel justo sobre el suelo.
-
+##
+## La cámara (nodo Camara) lo sigue de lado a lado. Sus límites miden una pantalla (320×180),
+## así que en un nivel de una pantalla no se mueve. En un nivel más ancho se activa Hijos
+## editables en la instancia del jugador y se cambia Limit → Right de Camara al ancho del nivel.
+##
 ## Dónde queda la mano que sujeta la liana en la animación "colgado", en píxeles desde los pies,
 ## mirando a la derecha. Si mira a la izquierda, x cambia de signo.
 const MANOS_COLGADO := Vector2(4, -15)
@@ -33,6 +37,8 @@ const HOLGURA_SUBIDA := 6.0
 @export var control_aire: float = 240.0
 ## Velocidad al subir o bajar por una liana, en píxeles por segundo.
 @export var velocidad_trepar: float = 40.0
+## Escena del fantasma del intento anterior.
+@export var escena_fantasma: PackedScene
 
 ## true cuando ya tomó la llave del nivel. Lo pone la llave y lo revisa la puerta.
 var tiene_llave := false
@@ -46,6 +52,8 @@ var _herido := false
 var _liana: Liana = null
 ## true desde que se suelta de una liana hasta que toca el suelo; mientras, conserva el impulso.
 var _con_impulso_liana := false
+## Zonas de viento en las que está.
+var _vientos: Array[ZonaViento] = []
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _sonido_salto: AudioStreamPlayer = $SonidoSalto
@@ -53,11 +61,16 @@ var _con_impulso_liana := false
 
 
 func _ready() -> void:
+	add_to_group(CapaAlterna.GRUPO_OCUPANTES)
 	# Con la altura y el tiempo del salto se calculan la gravedad y la velocidad inicial
 	# (tiro vertical). Así el salto se ajusta en píxeles y segundos, no probando números.
 	_gravedad = 2.0 * altura_salto / pow(tiempo_hasta_cima, 2)
 	_velocidad_salto = -2.0 * altura_salto / tiempo_hasta_cima
 	_velocidad_salto_liana = -sqrt(2.0 * _gravedad * altura_salto_liana)
+
+	if GestorNiveles.fantasma_activo:
+		# El nivel todavía se está armando y no acepta hijos nuevos: se agrega al terminar.
+		_crear_fantasma.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -81,10 +94,13 @@ func _physics_process(delta: float) -> void:
 		_mover_con_impulso(direccion, delta)
 	else:
 		velocity.x = direccion * velocidad
+		if not is_on_floor():
+			velocity.x += _arrastre_viento()
 
 	move_and_slide()
 	if is_on_floor():
 		_con_impulso_liana = false
+		_empujar_bloques(direccion)
 	_actualizar_animacion(direccion)
 
 
@@ -106,9 +122,24 @@ func recibir_dano() -> void:
 	GestorNiveles.reaparecer()
 
 
+## true mientras está colgado de una liana.
+func esta_colgado() -> bool:
+	return _liana != null
+
+
 ## Solo se puede agarrar de una liana en el aire, sin estar ya colgado ni herido.
 func puede_agarrarse() -> bool:
 	return _liana == null and not _herido and not is_on_floor()
+
+
+## La llama la zona de viento cuando el jugador entra en ella.
+func entrar_al_viento(zona: ZonaViento) -> void:
+	_vientos.append(zona)
+
+
+## La llama la zona de viento cuando el jugador sale de ella.
+func salir_del_viento(zona: ZonaViento) -> void:
+	_vientos.erase(zona)
 
 
 ## La llama la liana cuando el jugador la toca y puede agarrarse.
@@ -186,11 +217,38 @@ func _subir_a_plataforma(altura: float) -> void:
 ## En el aire, después de soltarse de una liana: sin tecla, o con la tecla hacia donde ya va más
 ## rápido que caminando, conserva la velocidad horizontal. Si no, la cambia poco a poco.
 func _mover_con_impulso(direccion: float, delta: float) -> void:
+	velocity.x += _aceleracion_viento() * delta
 	if direccion == 0.0:
 		return
 	if signf(direccion) == signf(velocity.x) and absf(velocity.x) > velocidad:
 		return
 	velocity.x = move_toward(velocity.x, direccion * velocidad, control_aire * delta)
+
+
+## Empuja los bloques contra los que caminó en este fotograma.
+func _empujar_bloques(direccion: float) -> void:
+	if direccion == 0.0:
+		return
+	for i in get_slide_collision_count():
+		var colision := get_slide_collision(i)
+		var bloque := colision.get_collider() as BloqueEmpujable
+		# La normal apunta hacia el jugador: de lado es casi horizontal y contraria al paso.
+		if bloque != null and colision.get_normal().x * signf(direccion) < -0.9:
+			bloque.empujar(direccion)
+
+
+func _arrastre_viento() -> float:
+	var total := 0.0
+	for zona in _vientos:
+		total += zona.arrastre_actual()
+	return total
+
+
+func _aceleracion_viento() -> float:
+	var total := 0.0
+	for zona in _vientos:
+		total += zona.aceleracion_actual()
+	return total
 
 
 ## Posición de la mano que sujeta la liana, relativa a los pies.
@@ -211,3 +269,12 @@ func _actualizar_animacion(direccion: float) -> void:
 		_sprite.play("caminar")
 	else:
 		_sprite.play("inactivo")
+
+
+## Lo pone junto al jugador en el nivel y no como hijo suyo, para que no se mueva con él; antes
+## que el jugador, para que se dibuje detrás.
+func _crear_fantasma() -> void:
+	var fantasma := escena_fantasma.instantiate() as Fantasma
+	fantasma.jugador = self
+	add_sibling(fantasma)
+	get_parent().move_child(fantasma, get_index())

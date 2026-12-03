@@ -1,0 +1,96 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_qvtyr"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_hm7ng"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_xiwji"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_jif3q"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_a000l"]
+[ext_resource type="Script" path="res://mecanismos/capa_alterna.gd" id="8_xcjmm"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="9_6clb1"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="14_wrgfg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve46m"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1186h"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jws70"]
+size = Vector2(4, 96)
+
+[node name="PruebaLlaveAlterna" type="Node2D" unique_id=739569448]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1148712627]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_qvtyr")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=1986334296]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+theme = ExtResource("2_hm7ng")
+text = "LLAVE ALTERNA"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1371590558]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAABAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAABAAAAAAAQAAcAAAABAAAAAAAQAAgAAAABAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAUAAAAAAAAAAAARAAYAAAABAAAAAAARAAcAAAABAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAASAAUAAAAAAAAAAAASAAYAAAABAAAAAAASAAcAAAABAAAAAAASAAgAAAABAAAAAAASAAkAAAABAAAAAAASAAoAAAABAAAAAAASAAsAAAABAAAAAAATAAUAAAAAAAAAAAATAAYAAAABAAAAAAATAAcAAAABAAAAAAATAAgAAAABAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAAAAAATAAsAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("3_xiwji")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=1854601102]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1464111016]
+shape = SubResource("RectangleShape2D_ve46m")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1654638540]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=454410836]
+shape = SubResource("RectangleShape2D_1186h")
+
+[node name="Reja" type="StaticBody2D" parent="." unique_id=1185322736]
+position = Vector2(160, 48)
+
+[node name="Colision" type="CollisionShape2D" parent="Reja" unique_id=1119215096]
+shape = SubResource("RectangleShape2D_jws70")
+
+[node name="Dibujo" type="ColorRect" parent="Reja" unique_id=143246154]
+offset_left = -2.0
+offset_top = -48.0
+offset_right = 2.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1281508909 instance=ExtResource("4_jif3q")]
+position = Vector2(296, 80)
+
+[node name="Llave" type="Area2D" parent="." unique_id=286794119 instance=ExtResource("6_a000l")]
+position = Vector2(160, 86)
+
+[node name="CapaAzul" type="TileMapLayer" parent="." unique_id=1303490997 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.7, 1.2, 2, 1)
+tile_map_data = PackedByteArray("AAAFAAgAAAACAAAAAAAGAAgAAAAEAAAAAAAHAAoAAAACAAAAAAAIAAoAAAADAAAAAAAJAAoAAAAEAAAAAAANAAgAAAACAAAAAAAOAAgAAAAEAAAAAAA=")
+tile_set = ExtResource("3_xiwji")
+script = ExtResource("8_xcjmm")
+activadores = [NodePath("../Llave")]
+
+[node name="CapaRoja" type="TileMapLayer" parent="." unique_id=601033244 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(2, 0.7, 0.6, 1)
+tile_map_data = PackedByteArray("AAANAAYAAAACAAAAAAAOAAYAAAAEAAAAAAA=")
+tile_set = ExtResource("3_xiwji")
+script = ExtResource("8_xcjmm")
+activadores = [NodePath("../Llave")]
+solida_al_inicio = false
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("9_6clb1")]
+position = Vector2(24, 160)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2125581354 instance=ExtResource("14_wrgfg")]
+
+[editable path="Jugador"]

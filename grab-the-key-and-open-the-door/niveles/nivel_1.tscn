@@ -1,0 +1,167 @@
+[gd_scene format=4 uid="uid://bhot2g70nf0nf"]
+
+[ext_resource type="Texture2D" uid="uid://2hfnqb0si54g" path="res://niveles/fondo.png" id="1_upkri"]
+[ext_resource type="Theme" uid="uid://clk35d1540h6l" path="res://menu/tema_menu.tres" id="2_h07ux"]
+[ext_resource type="TileSet" uid="uid://0xe415ddjg3s" path="res://niveles/tiles.tres" id="3_i43dr"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_5bmnd"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="5_56mbs"]
+[ext_resource type="PackedScene" path="res://obstaculos/piedra.tscn" id="6_4iutk"]
+[ext_resource type="PackedScene" path="res://obstaculos/liana.tscn" id="7_popfb"]
+[ext_resource type="PackedScene" uid="uid://bu6rgktvakr22" path="res://jugador/jugador.tscn" id="8_ufre0"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="9_oq4e8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
+size = Vector2(16, 180)
+
+[node name="Nivel1" type="Node2D" unique_id=1137592097]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1949044768]
+offset_right = 768.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_upkri")
+stretch_mode = 1
+
+[node name="Textos" type="Control" parent="." unique_id=1029874124]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_h07ux")
+
+[node name="Moverse" type="Label" parent="Textos" unique_id=1589572810]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 96.0
+offset_right = 108.0
+offset_bottom = 118.0
+text = "FLECHAS O A D
+PARA MOVERTE"
+horizontal_alignment = 1
+
+[node name="Saltar" type="Label" parent="Textos" unique_id=546319365]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 48.0
+offset_right = 172.0
+offset_bottom = 70.0
+text = "ESPACIO
+PARA SALTAR"
+horizontal_alignment = 1
+
+[node name="Piedra" type="Label" parent="Textos" unique_id=437851512]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 88.0
+offset_right = 284.0
+offset_bottom = 110.0
+text = "TOCAR UNA PIEDRA
+TE QUITA UN CORAZÓN"
+horizontal_alignment = 1
+
+[node name="Vacio" type="Label" parent="Textos" unique_id=587811690]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 32.0
+offset_right = 372.0
+offset_bottom = 65.0
+text = "SI CAES PIERDES
+UN CORAZÓN Y
+VUELVES AL INICIO"
+horizontal_alignment = 1
+
+[node name="Liana" type="Label" parent="Textos" unique_id=355383350]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 88.0
+offset_right = 416.0
+offset_bottom = 110.0
+text = "SALTA A
+LA LIANA"
+horizontal_alignment = 1
+
+[node name="Trepar" type="Label" parent="Textos" unique_id=51831435]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 56.0
+offset_right = 580.0
+offset_bottom = 78.0
+text = "W S O FLECHAS
+PARA TREPAR"
+horizontal_alignment = 1
+
+[node name="Soltarse" type="Label" parent="Textos" unique_id=1752742400]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 88.0
+offset_right = 580.0
+offset_bottom = 110.0
+text = "ESPACIO
+PARA SOLTARTE"
+horizontal_alignment = 1
+
+[node name="Llave" type="Label" parent="Textos" unique_id=1329543018]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 16.0
+offset_right = 660.0
+offset_bottom = 38.0
+text = "TOMA LA LLAVE PARA
+ABRIR LA PUERTA"
+horizontal_alignment = 1
+
+[node name="Cuidado" type="Label" parent="Textos" unique_id=928609220]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 52.0
+offset_right = 740.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.964706, 0.92549, 0.25098, 1)
+text = "CUIDADO CON
+EL NIVEL 4!"
+horizontal_alignment = 1
+
+[node name="Puerta" type="Label" parent="Textos" unique_id=582801831]
+layout_mode = 0
+offset_left = 612.0
+offset_top = 88.0
+offset_right = 748.0
+offset_bottom = 110.0
+text = "LLEGA A LA PUERTA
+CON LA LLAVE"
+horizontal_alignment = 1
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=195260830]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAABAAAAAAAHAAsAAAABAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAABAAAAAAAIAAsAAAABAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAABAAAAAAAJAAsAAAABAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAABAAAAAAAKAAsAAAABAAAAAAALAAkAAAAAAAAAAAALAAoAAAABAAAAAAALAAsAAAABAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAABAAAAAAAMAAsAAAABAAAAAAANAAkAAAAAAAAAAAANAAoAAAABAAAAAAANAAsAAAABAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAABAAAAAAAOAAsAAAABAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAkAAAAAAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAABAAAAAAAUAAsAAAABAAAAAAAVAAkAAAAAAAAAAAAVAAoAAAABAAAAAAAVAAsAAAABAAAAAAAWAAkAAAAAAAAAAAAWAAoAAAABAAAAAAAWAAsAAAABAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAABAAAAAAAXAAsAAAABAAAAAAAYAAkAAAAAAAAAAAAYAAoAAAABAAAAAAAYAAsAAAABAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAABAAAAAAAZAAsAAAABAAAAAAAfAAkAAAAAAAAAAAAfAAoAAAABAAAAAAAfAAsAAAABAAAAAAAgAAkAAAAAAAAAAAAgAAoAAAABAAAAAAAgAAsAAAABAAAAAAAhAAkAAAAAAAAAAAAhAAoAAAABAAAAAAAhAAsAAAABAAAAAAAiAAkAAAAAAAAAAAAiAAoAAAABAAAAAAAiAAsAAAABAAAAAAAjAAkAAAAAAAAAAAAjAAoAAAABAAAAAAAjAAsAAAABAAAAAAAkAAkAAAAAAAAAAAAkAAoAAAABAAAAAAAkAAsAAAABAAAAAAAlAAkAAAAAAAAAAAAlAAoAAAABAAAAAAAlAAsAAAABAAAAAAAmAAkAAAAAAAAAAAAmAAoAAAABAAAAAAAmAAsAAAABAAAAAAAnAAkAAAAAAAAAAAAnAAoAAAABAAAAAAAnAAsAAAABAAAAAAAoAAkAAAAAAAAAAAAoAAoAAAABAAAAAAAoAAsAAAABAAAAAAApAAkAAAAAAAAAAAApAAoAAAABAAAAAAApAAsAAAABAAAAAAAqAAkAAAAAAAAAAAAqAAoAAAABAAAAAAAqAAsAAAABAAAAAAArAAkAAAAAAAAAAAArAAoAAAABAAAAAAArAAsAAAABAAAAAAAsAAkAAAAAAAAAAAAsAAoAAAABAAAAAAAsAAsAAAABAAAAAAAtAAkAAAAAAAAAAAAtAAoAAAABAAAAAAAtAAsAAAABAAAAAAAuAAkAAAAAAAAAAAAuAAoAAAABAAAAAAAuAAsAAAABAAAAAAAvAAkAAAAAAAAAAAAvAAoAAAABAAAAAAAvAAsAAAABAAAAAAAbAAIAAAACAAAAAAAcAAIAAAADAAAAAAAdAAIAAAADAAAAAAAeAAIAAAADAAAAAAAfAAIAAAAEAAAAAAA=")
+tile_set = ExtResource("3_i43dr")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=2140009565]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=385920137]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1795592239]
+position = Vector2(776, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=467405160]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="Puerta" parent="." unique_id=582465468 instance=ExtResource("4_5bmnd")]
+position = Vector2(736, 144)
+
+[node name="Llave" parent="." unique_id=1541051888 instance=ExtResource("5_56mbs")]
+position = Vector2(496, 24)
+
+[node name="Piedra" parent="." unique_id=225554746 instance=ExtResource("6_4iutk")]
+position = Vector2(208, 144)
+
+[node name="Liana" parent="." unique_id=1279114058 instance=ExtResource("7_popfb")]
+position = Vector2(456, 38)
+tramos = 5
+
+[node name="Jugador" parent="." unique_id=877442430 instance=ExtResource("8_ufre0")]
+position = Vector2(24, 160)
+
+[node name="HUD" parent="." unique_id=149908634 instance=ExtResource("9_oq4e8")]
+
+[editable path="Jugador"]

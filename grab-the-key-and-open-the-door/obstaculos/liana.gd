@@ -8,6 +8,10 @@ extends Node2D
 ## plataforma. Al columpiarse gira completa alrededor de ese punto, así que no se rota en el
 ## nivel. El largo se ajusta con tramos y se ve en el editor.
 
+## Se emite con true cuando el jugador se cuelga y con false cuando, ya suelta, la liana se calma
+## (ver angulo_reposo). La usan los mecanismos que reaccionan a su peso.
+signal activacion_cambio(activo: bool)
+
 ## Alto de cada tramo, en píxeles (un tile).
 const ALTO_TRAMO := 16.0
 ## Ancho de la zona donde el jugador se agarra, en píxeles. Es un poco más que el tallo, para que
@@ -39,6 +43,9 @@ const TEXTURA_PUNTA := preload("res://obstaculos/liana_punta.png")
 @export_range(0.0, 90.0) var angulo_maximo: float = 70.0
 ## Segundos que pasan después de soltarse antes de que el jugador pueda volver a agarrarla.
 @export var espera_tras_soltar: float = 0.4
+## Qué tan amplio tiene que ser el columpio, en grados, para que la liana suelta siga activando sus
+## mecanismos. Mientras más fuerte se haya columpiado el jugador, más tarda en bajar de aquí.
+@export_range(0.0, 45.0) var angulo_reposo: float = 10.0
 
 ## Ángulo respecto a la vertical, en radianes; es positivo con la punta hacia la derecha.
 var _angulo := 0.0
@@ -48,10 +55,14 @@ var _velocidad_angular := 0.0
 var _radio := 0.0
 ## true mientras el jugador está colgado; entonces es él quien avanza el columpio.
 var _ocupada := false
+## true desde que el jugador se cuelga hasta que la liana suelta se calma.
+var _activa := false
 ## Segundos que faltan para que se pueda volver a agarrar.
 var _espera := 0.0
 ## Jugador que está tocando la zona de la liana, o null.
 var _jugador_cerca: Jugador = null
+## Zonas de viento que la tocan.
+var _vientos: Array[ZonaViento] = []
 
 @onready var _zona: Area2D = $Zona
 @onready var _colision: CollisionShape2D = $Zona/Colision
@@ -79,6 +90,9 @@ func _physics_process(delta: float) -> void:
 	# Sin nadie colgado, la liana sigue columpiándose sola hasta quedar en reposo.
 	_espera = maxf(_espera - delta, 0.0)
 	_avanzar(0.0, _largo(), delta)
+	if _activa and _amplitud() < deg_to_rad(angulo_reposo):
+		_activa = false
+		activacion_cambio.emit(false)
 
 	# Se revisa en cada fotograma, no solo al entrar a la zona: así también se agarra si la
 	# tocó desde el suelo y después saltó, o si la espera terminó mientras la seguía tocando.
@@ -99,6 +113,9 @@ func sujetar(punto_manos: Vector2, velocidad: Vector2) -> void:
 	_ocupada = true
 	_radio = clampf((punto_manos - global_position).dot(_direccion()), RADIO_MINIMO, _largo())
 	_velocidad_angular = velocidad.dot(_tangente()) / _radio
+	if not _activa:
+		_activa = true
+		activacion_cambio.emit(true)
 
 
 ## Avanza el columpio un fotograma con el jugador colgado y devuelve dónde quedan sus manos, en
@@ -133,11 +150,23 @@ func soltar() -> Vector2:
 	return velocidad
 
 
-## Péndulo: la gravedad lo regresa al centro, ←/→ lo empujan hacia cada lado y la amortiguación
-## lo va frenando.
+## La llama la zona de viento cuando la liana la toca.
+func entrar_al_viento(zona: ZonaViento) -> void:
+	_vientos.append(zona)
+
+
+## La llama la zona de viento cuando la liana deja de tocarla.
+func salir_del_viento(zona: ZonaViento) -> void:
+	_vientos.erase(zona)
+
+
+## Péndulo: la gravedad lo regresa al centro, ←/→ lo empujan hacia cada lado, el viento lo
+## inclina y la amortiguación lo va frenando.
 func _avanzar(empuje: float, radio: float, delta: float) -> void:
-	var aceleracion := (-gravedad * sin(_angulo) + empuje * impulso) / radio
-	_velocidad_angular += aceleracion * delta
+	var fuerza := -gravedad * sin(_angulo) + empuje * impulso
+	for zona in _vientos:
+		fuerza += zona.aceleracion_actual() * cos(_angulo)
+	_velocidad_angular += fuerza / radio * delta
 	var freno := amortiguacion if _ocupada else amortiguacion_sola
 	_velocidad_angular *= maxf(1.0 - freno * delta, 0.0)
 	_angulo += _velocidad_angular * delta
@@ -149,6 +178,13 @@ func _avanzar(empuje: float, radio: float, delta: float) -> void:
 
 	# En Godot la rotación positiva gira en sentido horario y mueve la punta a la izquierda.
 	rotation = -_angulo
+
+
+## Ángulo, en radianes, hasta el que llegaría la liana suelta sin frenarse: sale de su altura y su
+## velocidad, así que no baja a 0 cada vez que pasa por el centro.
+func _amplitud() -> float:
+	var altura := cos(_angulo) - pow(_velocidad_angular, 2) * _largo() / (2.0 * gravedad)
+	return acos(clampf(altura, -1.0, 1.0))
 
 
 func _largo() -> float:

@@ -1,0 +1,83 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://niveles/fondo.png" id="1_rhwxf"]
+[ext_resource type="Theme" path="res://menu/tema_menu.tres" id="2_j1t56"]
+[ext_resource type="TileSet" path="res://niveles/tiles.tres" id="3_qeuai"]
+[ext_resource type="PackedScene" path="res://puerta/puerta.tscn" id="4_qsaxy"]
+[ext_resource type="PackedScene" path="res://llave/llave.tscn" id="6_ubeg0"]
+[ext_resource type="PackedScene" path="res://obstaculos/piedra.tscn" id="8_jlk4b"]
+[ext_resource type="PackedScene" path="res://mecanismos/placa.tscn" id="10_2mscy"]
+[ext_resource type="Script" path="res://mecanismos/capa_alterna.gd" id="12_2hexl"]
+[ext_resource type="PackedScene" path="res://obstaculos/bloque_empujable.tscn" id="13_p4m5y"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="15_wd3qp"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="20_qvd46"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xk6qe"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fvgu"]
+size = Vector2(16, 180)
+
+[node name="PruebaBloque" type="Node2D" unique_id=602220133]
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=313453957]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("1_rhwxf")
+stretch_mode = 1
+
+[node name="Titulo" type="Label" parent="." unique_id=387607944]
+offset_left = 72.0
+offset_top = 2.0
+offset_right = 250.0
+offset_bottom = 25.0
+theme = ExtResource("2_j1t56")
+text = "UN BLOQUE DOS USOS"
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1575446393]
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAABAAAAAAABAAoAAAAAAAAAAAABAAsAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAoAAAAAAAAAAAADAAsAAAABAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAABAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAABAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAoAAAAAAAAAAAALAAsAAAABAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAABAAAAAAANAAoAAAAAAAAAAAANAAsAAAABAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAABAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAABAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAcAAAAAAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAADAAAAAAAAAAAAAAADAAEAAAABAAAAAAADAAIAAAABAAAAAAADAAMAAAABAAAAAAADAAQAAAABAAAAAAADAAUAAAABAAAAAAADAAYAAAABAAAAAAADAAcAAAABAAAAAAA=")
+tile_set = ExtResource("3_qeuai")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=1583665992]
+position = Vector2(-8, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedIzquierda" unique_id=1580437855]
+shape = SubResource("RectangleShape2D_xk6qe")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=948864127]
+position = Vector2(328, 90)
+
+[node name="Colision" type="CollisionShape2D" parent="ParedDerecha" unique_id=1765584768]
+shape = SubResource("RectangleShape2D_4fvgu")
+
+[node name="Puerta" type="Area2D" parent="." unique_id=1821098526 instance=ExtResource("4_qsaxy")]
+position = Vector2(268, 112)
+
+[node name="Llave" type="Area2D" parent="." unique_id=158566746 instance=ExtResource("6_ubeg0")]
+position = Vector2(24, 150)
+
+[node name="Piedra" type="Area2D" parent="." unique_id=1311244478 instance=ExtResource("8_jlk4b")]
+position = Vector2(232, 160)
+
+[node name="Placa" type="Area2D" parent="." unique_id=1224774534 instance=ExtResource("10_2mscy")]
+position = Vector2(168, 160)
+
+[node name="Reja" type="TileMapLayer" parent="." unique_id=577043247 node_paths=PackedStringArray("activadores")]
+self_modulate = Color(0.6, 1.7, 1.2, 1)
+tile_map_data = PackedByteArray("AAADAAgAAAABAAAAAAADAAkAAAABAAAAAAA=")
+tile_set = ExtResource("3_qeuai")
+script = ExtResource("12_2hexl")
+activadores = [NodePath("../Placa")]
+
+[node name="Bloque" type="CharacterBody2D" parent="." unique_id=1404647553 instance=ExtResource("13_p4m5y")]
+position = Vector2(120, 160)
+
+[node name="Jugador" parent="." unique_id=2076566716 instance=ExtResource("15_wd3qp")]
+position = Vector2(88, 160)
+
+[node name="Camara" parent="Jugador" index="4" unique_id=476285250]
+limit_right = 320
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1654990278 instance=ExtResource("20_qvd46")]
+
+[editable path="Jugador"]
